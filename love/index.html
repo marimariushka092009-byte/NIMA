@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ჩვენი სიყვარული ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #020510;
+    color: #f0e8d8;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== STARRY SKY ===== */
+  #sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0%   { opacity: var(--min); transform: scale(1); }
+    100% { opacity: var(--max); transform: scale(1.4); }
+  }
+
+  .shooting {
+    position: absolute;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.9), rgba(255,255,255,0));
+    animation: shoot 5s linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes shoot {
+    0%   { transform: translateX(-200px) translateY(0) rotate(-30deg); opacity: 0; }
+    5%   { opacity: 1; }
+    50%  { opacity: 0.6; }
+    100% { transform: translateX(calc(100vw + 200px)) translateY(300px) rotate(-30deg); opacity: 0; }
+  }
+
+  /* ===== NEBULA / GLOW ===== */
+  .nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .heart-icon {
+    font-size: 2rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 12px rgba(255, 120, 150, 0.8));
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%  { transform: scale(1.15); }
+    28%  { transform: scale(1); }
+    42%  { transform: scale(1.1); }
+    70%  { transform: scale(1); }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: #f5ead8;
+    text-shadow: 0 0 60px rgba(255, 200, 150, 0.4);
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(240, 220, 190, 0.55);
+    margin-bottom: 3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    animation: fadeUpDown 2.5s ease-in-out infinite;
+  }
+
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c8b89a;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, #c8b89a, transparent);
+  }
+
+  @keyframes fadeUpDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+    50%       { transform: translateX(-50%) translateY(8px); opacity: 0.7; }
+  }
+
+  /* ===== TIMER ===== */
+  .timer-section {
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(200, 160, 120, 0.5);
+    margin-bottom: 3rem;
+  }
+
+  .timer-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .timer-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .timer-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 400;
+    color: #f5ead8;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(255, 180, 120, 0.35);
+    min-width: 2ch;
+  }
+
+  .timer-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(200, 160, 120, 0.5);
+  }
+
+  .timer-sep {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: rgba(200, 140, 100, 0.3);
+    padding-top: 0;
+    align-self: flex-start;
+    padding-top: 0.2rem;
+  }
+
+  .together-phrase {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: rgba(240, 220, 190, 0.45);
+    margin-top: 3rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem 4rem;
+    opacity: 0.2;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, #c8a87a, transparent);
+  }
+
+  .divider-diamond {
+    width: 6px; height: 6px;
+    background: #c8a87a;
+    transform: rotate(45deg);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-section .section-label {
+    text-align: center;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .photo-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .photo-card:hover {
+    transform: scale(1.03) translateY(-4px);
+  }
+
+  .photo-card .photo-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.5s ease;
+    position: relative;
+  }
+
+  .photo-card .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(2, 5, 16, 0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+  }
+
+  .photo-card:hover .overlay {
+    opacity: 1;
+  }
+
+  .photo-card .photo-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(240, 220, 190, 0.85);
+    letter-spacing: 0.03em;
+  }
+
+  /* placeholder gradient backgrounds */
+  .ph1 { background: linear-gradient(135deg, #1a0a1e 0%, #2d1040 50%, #0a0a18 100%); }
+  .ph2 { background: linear-gradient(135deg, #0d1a2e 0%, #1a3050 50%, #0a0d18 100%); }
+  .ph3 { background: linear-gradient(135deg, #1e0a0d 0%, #3a1020 50%, #0a0a18 100%); }
+  .ph4 { background: linear-gradient(135deg, #0d1e0d 0%, #142814 50%, #0a0d0a 100%); }
+  .ph5 { background: linear-gradient(135deg, #1a140a 0%, #2e2010 50%, #0a0a0d 100%); }
+  .ph6 { background: linear-gradient(135deg, #1e1a0a 0%, #302818 50%, #0a0d0a 100%); }
+
+  .add-photo-btn {
+    aspect-ratio: 3/4;
+    border: 1px dashed rgba(200, 168, 122, 0.25);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.01);
+  }
+
+  .add-photo-btn:hover {
+    border-color: rgba(200, 168, 122, 0.5);
+    background: rgba(200, 168, 122, 0.04);
+  }
+
+  .add-photo-btn .plus {
+    font-size: 1.5rem;
+    color: rgba(200, 168, 122, 0.35);
+  }
+
+  .add-photo-btn span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(200, 168, 122, 0.35);
+  }
+
+  /* ===== PHOTO LIGHTBOX ===== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 5, 16, 0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox-inner {
+    max-width: 90vw;
+    max-height: 90vh;
+    text-align: center;
+    position: relative;
+  }
+
+  .lightbox-photo {
+    width: 70vmin;
+    height: 70vmin;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    margin: 0 auto 1.5rem;
+  }
+
+  .lightbox-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: rgba(240, 220, 190, 0.7);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    background: none;
+    border: none;
+    color: rgba(240, 220, 190, 0.5);
+    font-size: 1.5rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    font-weight: 200;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .lightbox-close:hover { color: rgba(240, 220, 190, 0.9); }
+
+  /* ===== LETTER SECTION ===== */
+  .letter-section {
+    padding: 5rem 2rem 8rem;
+    text-align: center;
+  }
+
+  .letter-section .section-label {
+    margin-bottom: 2rem;
+  }
+
+  .envelope-wrapper {
+    display: inline-block;
+    position: relative;
+  }
+
+  .envelope {
+    position: relative;
+    width: clamp(200px, 50vw, 320px);
+    height: clamp(140px, 35vw, 220px);
+    background: linear-gradient(145deg, #1a1020, #0e0818);
+    border: 1px solid rgba(200, 168, 122, 0.25);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: visible;
+    margin: 2rem auto;
+  }
+
+  .envelope:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200, 168, 122, 0.5);
+    box-shadow: 0 20px 60px rgba(200, 100, 80, 0.12);
+  }
+
+  /* envelope flap */
+  .envelope::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 52%;
+    background: linear-gradient(160deg, #201030, #150c22);
+    border-bottom: 1px solid rgba(200, 168, 122, 0.2);
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top center;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 2;
+  }
+
+  .envelope.open::before {
+    transform: rotateX(180deg);
+  }
+
+  /* envelope sides */
+  .envelope::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent 49.8%, rgba(200, 168, 122, 0.07) 50.2%) bottom left / 50% 50%,
+      linear-gradient(to bottom left,  transparent 49.8%, rgba(200, 168, 122, 0.07) 50.2%) bottom right / 50% 50%;
+    background-repeat: no-repeat;
+  }
+
+  .envelope-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 168, 122, 0.4);
+    background: rgba(200, 80, 80, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    z-index: 3;
+    transition: opacity 0.3s ease;
+  }
+
+  .envelope.open .envelope-seal {
+    opacity: 0;
+  }
+
+  .envelope-hint {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(200, 168, 122, 0.3);
+    margin-top: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* LETTER CONTENT */
+  .letter-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 5, 16, 0.97);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .letter-modal.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .letter-paper {
+    background: linear-gradient(160deg, #100818, #0a0610);
+    border: 1px solid rgba(200, 168, 122, 0.2);
+    border-radius: 2px;
+    padding: clamp(2rem, 6vw, 4rem);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: letterReveal 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes letterReveal {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .letter-paper::-webkit-scrollbar { width: 2px; }
+  .letter-paper::-webkit-scrollbar-track { background: transparent; }
+  .letter-paper::-webkit-scrollbar-thumb { background: rgba(200,168,122,0.3); border-radius: 2px; }
+
+  .letter-close {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none;
+    border: none;
+    color: rgba(200, 168, 122, 0.3);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-weight: 200;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .letter-close:hover { color: rgba(200, 168, 122, 0.8); }
+
+  .letter-date {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(200, 168, 122, 0.35);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    line-height: 1.9;
+    color: rgba(240, 220, 190, 0.8);
+    font-style: italic;
+  }
+
+  .letter-body p { margin-bottom: 1.5rem; }
+
+  .letter-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: rgba(200, 168, 122, 0.6);
+    margin-top: 2.5rem;
+    text-align: right;
+  }
+
+  .letter-deco {
+    text-align: center;
+    font-size: 1.2rem;
+    opacity: 0.3;
+    margin: 1.5rem 0;
+    letter-spacing: 0.5rem;
+  }
+
+  /* ===== FLOATING PARTICLES ===== */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    animation: particleDrift var(--pd) ease-in-out infinite;
+    opacity: 0;
+    z-index: 0;
+    font-size: var(--ps);
+  }
+
+  @keyframes particleDrift {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    20%  { opacity: var(--po); }
+    80%  { opacity: var(--po); }
+    100% { opacity: 0; transform: translateY(-80px) rotate(20deg); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .timer-sep { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STARRY SKY -->
+<div id="sky"></div>
+
+<!-- NEBULA GLOW -->
+<div class="nebula" style="width:500px;height:500px;background:rgba(120,40,180,0.06);top:-100px;left:-100px;"></div>
+<div class="nebula" style="width:600px;height:600px;background:rgba(180,60,80,0.05);bottom:20%;right:-150px;"></div>
+<div class="nebula" style="width:400px;height:400px;background:rgba(40,80,180,0.06);top:40%;left:30%;"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <span class="heart-icon">♡</span>
+    <h1>ჩვენი სიყვარული</h1>
+    <p>დამახსოვრებული წუთები</p>
+
+    <div class="scroll-hint">
+      <span>ჩქარ ჩამოსვლა</span>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section class="timer-section">
+    <div class="section-label">ჩვენ ერთად ვართ</div>
+
+    <div class="timer-grid">
+      <div class="timer-box">
+        <div class="timer-num" id="t-days">000</div>
+        <div class="timer-label">დღე</div>
+      </div>
+      <div class="timer-sep">:</div>
+      <div class="timer-box">
+        <div class="timer-num" id="t-hours">00</div>
+        <div class="timer-label">საათი</div>
+      </div>
+      <div class="timer-sep">:</div>
+      <div class="timer-box">
+        <div class="timer-num" id="t-mins">00</div>
+        <div class="timer-label">წუთი</div>
+      </div>
+      <div class="timer-sep">:</div>
+      <div class="timer-box">
+        <div class="timer-num" id="t-secs">00</div>
+        <div class="timer-label">წამი</div>
+      </div>
+    </div>
+
+    <p class="together-phrase">2025 წლის 14 მაისიდან — ყოველ სუნთქვამდე</p>
+  </section>
+
+  <div class="divider"><div class="divider-diamond"></div></div>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="section-label">ჩვენი მომენტები</div>
+
+    <div class="gallery-grid" id="gallery">
+      <!-- Photos filled by JS -->
+    </div>
+  </section>
+
+  <div class="divider"><div class="divider-diamond"></div></div>
+
+  <!-- LETTER -->
+  <section class="letter-section">
+    <div class="section-label">სიყვარულის წერილი</div>
+
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-seal">♡</div>
+      </div>
+      <p class="envelope-hint">შეეხეთ გახსნისთვის</p>
+    </div>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ დახურვა</button>
+    <div class="lightbox-photo" id="lb-photo"></div>
+    <p class="lightbox-caption" id="lb-caption"></p>
+  </div>
+</div>
+
+<!-- LETTER MODAL -->
+<div class="letter-modal" id="letterModal">
+  <div class="letter-paper">
+    <button class="letter-close" onclick="closeLetter()">✕</button>
+    <div class="letter-date">14 მაისი, 2025</div>
+
+    <div class="letter-body">
+      <p>ჩემო ყველაზე ძვირფასო,</p>
+
+      <p>არ ვიცი სწორად როგორ დავიწყო, რადგან რასაც შენ მიმართ ვგრძნობ, სიტყვებში ყოველთვის ცოტათი ვიწროვდება.</p>
+
+      <div class="letter-deco">✦ ✦ ✦</div>
+
+      <p> შენ ჩემს ცხოვრებაში მოხვედი ისე მშვიდად, ისე ბუნებრივად, თითქოს ყოველთვის აქ უნდა ყოფილიყავი. და რაც დრო გადის, უფრო და უფრო ვხვდები, რომ შენ ხარ ის ადამიანი, ვისთანაც ყველაფერი უფრო მარტივი, უფრო თბილი და უფრო ნამდვილი ხდება. </p>
+
+      <p>არ გპირდები იდეალურ სიტყვებს, მაგრამ გპირდები გულწრფელობას. მე შენთან ყოფნა მინდა არა მხოლოდ კარგ დღეებში, არამედ ყველა იმ დღესაც, როცა ყველაფერი რთულია. მინდა ვიყო შენი სიმშვიდე, შენი სიხარული და შენი ადგილი, სადაც ყოველთვის შეგიძლია დაბრუნდე.</p>
+
+      <p>შენ ჩემთვის უბრალოდ ადამიანი აღარ ხარ — შენ ხარ ჩემი შინაგანი სითბო, ჩემი მშვიდი ადგილი, და ჩემი ძალიან დიდი ბედნიერება.</p>
+
+      <div class="letter-deco">♡</div>
+
+      <p>და თუ ოდესმე დაგავიწყდება რამდენად მნიშვნელოვანი ხარ ჩემთვის, უბრალოდ დამიჭირე ხელი და შეგახსენებ სიტყვების გარეშე.</p>
+
+      <p>მიყვარხარ დღესაც, ხვალაც და ყველა იმ დღესაც, რაც ჯერ კიდევ წინ გვაქვს.</p>
+    </div>
+
+    <div class="letter-signature">შენი სამუდამოდ ♡</div>
+  </div>
+</div>
+
+<script>
+// ===== STARRY SKY =====
+(function() {
+  const sky = document.getElementById('sky');
+  const W = window.innerWidth, H = window.innerHeight;
+
+  // Stars
+  for (let i = 0; i < 280; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() < 0.7 ? Math.random() * 1.5 + 0.5
+                : Math.random() < 0.9 ? Math.random() * 2 + 1.5
+                : Math.random() * 3 + 2.5;
+    const minOp = (Math.random() * 0.2 + 0.05).toFixed(2);
+    const maxOp = (parseFloat(minOp) + Math.random() * 0.6 + 0.2).toFixed(2);
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%; top:${Math.random()*100}%;
+      --d:${(Math.random()*4+2).toFixed(1)}s;
+      --min:${minOp}; --max:${Math.min(maxOp,1)};
+      animation-delay:${(Math.random()*6).toFixed(1)}s;
+    `;
+    sky.appendChild(s);
+  }
+
+  // Shooting stars
+  for (let i = 0; i < 4; i++) {
+    const ss = document.createElement('div');
+    ss.className = 'shooting';
+    ss.style.cssText = `
+      top:${Math.random()*50+5}%;
+      left:0;
+      animation-delay:${i * 3.5 + Math.random()*4}s;
+      animation-duration:${(4+Math.random()*3).toFixed(1)}s;
+    `;
+    sky.appendChild(ss);
+  }
+})();
+
+// ===== TIMER =====
+const startDate = new Date('2025-05-14T00:00:00');
+
+function updateTimer() {
+  const now = new Date();
+  const diff = now - startDate;
+  if (diff < 0) { return; }
+
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000)  / 60000);
+  const secs  = Math.floor((diff % 60000)    / 1000);
+
+  document.getElementById('t-days').textContent  = String(days).padStart(3, '0');
+  document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('t-mins').textContent  = String(mins).padStart(2, '0');
+  document.getElementById('t-secs').textContent  = String(secs).padStart(2, '0');
+}
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// ===== GALLERY =====
+const photos = [
+   { src: "images/l1.jpg", caption: "" },
+   { src: "images/l2.jpg", caption: "" },
+   { src: "images/l3.jpg", caption: "" },
+   { src: "images/l4.jpg", caption: "" },
+   { src: "images/l5.jpg", caption: "" },
+   { src: "images/l6.jpg", caption: "" },
+ 
+];
+
+const gallery = document.getElementById('gallery');
+
+photos.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'photo-card';
+  card.innerHTML = `
+  <div class="photo-inner">
+    <img src="${p.src}" style="width:100%;height:100%;object-fit:cover;">
+    <div class="overlay">
+      <span class="photo-caption">${p.caption}</span>
+    </div>
+  </div>
+`;
+  card.onclick = () => openLightbox(p);
+  gallery.appendChild(card);
+});
+
+// Add photo slot
+const addBtn = document.createElement('div');
+addBtn.className = 'add-photo-btn';
+addBtn.innerHTML = `<div class="plus">+</div><span>ფოტო დაამატე</span>`;
+addBtn.onclick = () => {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      overlay.innerHTML = '<span class="photo-caption">ჩვენი მომენტი</span>';
+      const inner = document.createElement('div');
+      inner.className = 'photo-inner';
+      inner.style.position = 'relative';
+      inner.appendChild(img);
+      inner.appendChild(overlay);
+      card.appendChild(inner);
+      card.onclick = () => openLightbox({ src: ev.target.result, caption: 'ჩვენი მომენტი' });
+      gallery.insertBefore(card, addBtn);
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+};
+gallery.appendChild(addBtn);
+
+// ===== LIGHTBOX =====
+function openLightbox(p) {
+  const lb = document.getElementById('lightbox');
+  const lbPhoto = document.getElementById('lb-photo');
+  const lbCap = document.getElementById('lb-caption');
+
+  if (p.src) {
+    lbPhoto.innerHTML = `<img src="${p.src}" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">`;
+  } else {
+    lbPhoto.className = 'lightbox-photo ' + p.bg;
+    lbPhoto.innerHTML = `<span style="font-size:6rem;filter:drop-shadow(0 0 30px rgba(255,255,255,0.4))">${p.emoji}</span>`;
+  }
+  lbCap.textContent = p.caption;
+  lb.classList.add('active');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+// ===== LETTER =====
+function openLetter() {
+  document.getElementById('envelope').classList.add('open');
+  setTimeout(() => {
+    document.getElementById('letterModal').classList.add('active');
+  }, 600);
+}
+
+function closeLetter() {
+  document.getElementById('letterModal').classList.remove('active');
+  setTimeout(() => {
+    document.getElementById('envelope').classList.remove('open');
+  }, 300);
+}
+
+// ===== FLOATING HEARTS =====
+function spawnParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const chars = ['♡', '✦', '·', '✧'];
+  p.textContent = chars[Math.floor(Math.random() * chars.length)];
+  const size = (Math.random() * 0.8 + 0.6).toFixed(1);
+  const dur  = (Math.random() * 8 + 6).toFixed(1);
+  const op   = (Math.random() * 0.15 + 0.05).toFixed(2);
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    bottom:${Math.random()*30}%;
+    --pd:${dur}s;
+    --po:${op};
+    --ps:${size}rem;
+    animation-delay:${(Math.random()*10).toFixed(1)}s;
+    color: rgba(200, 168, 122, 0.6);
+  `;
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), parseFloat(dur) * 1000 + 10000);
+}
+
+for (let i = 0; i < 15; i++) spawnParticle();
+setInterval(spawnParticle, 4000);
+</script>
+</body>
+</html>
